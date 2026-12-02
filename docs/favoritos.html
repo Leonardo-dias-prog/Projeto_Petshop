@@ -61,7 +61,7 @@
       if (b.dataset.a === "add") { addCarrinho(id, q[id] || 1); msg.textContent = (q[id] || 1) + "x adicionado ao carrinho!"; }
       desenhar();
     });
-    desenhar();
+       Promise.all([produtosPronto, favoritosPronto]).then(desenhar);
   </script>
 </body>
 </html>

@@ -51,7 +51,7 @@
           <span class="status">Etapa ${i + 1}<br>${i < f ? "Realizada!" : "Em andamento"}</span></div>`).join("")}</div>`;
       }).join("");
     }
-    desenhar(); setInterval(desenhar, 15000);
+    pedidosPronto.then(desenhar); setInterval(desenhar, 15000);
   </script>
 </body>
 </html>

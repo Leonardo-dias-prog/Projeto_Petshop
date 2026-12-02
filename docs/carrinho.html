@@ -96,7 +96,7 @@
       document.getElementById("subtotal").textContent = moeda(sub);
       document.getElementById("frete").textContent = moeda(fr);
       document.getElementById("total").textContent = moeda(sub + fr);
-      document.getElementById("npedido").textContent = "Pedido Nº " + proximoPedido();
+      document.getElementById("npedido").textContent = NUM_PEDIDO ? "Pedido Nº " + NUM_PEDIDO : "";
     }
     document.getElementById("lista").addEventListener("click", e => {
       const b = e.target.closest("button"); if (!b) return;
@@ -110,16 +110,18 @@
       document.querySelectorAll(".formas button").forEach(x => x.classList.remove("ativo"));
       b.classList.add("ativo"); pagamento = b.textContent;
     }));
-    document.getElementById("confirmar").addEventListener("click", () => {
+    document.getElementById("confirmar").addEventListener("click", async () => {
       const msg = document.getElementById("mensagem"); msg.className = "erro";
       if (!getCarrinho().length) return msg.textContent = "Adicione produtos ao carrinho.";
       if (!pagamento) return msg.textContent = "Escolha uma forma de pagamento.";
       if (!usuarioAtual()) return msg.innerHTML = 'Entre na sua conta para finalizar. <a href="login.html">Ir para o login</a>';
-      const ped = criarPedido(pagamento); msg.className = "";
+      const ped = await criarPedido(pagamento);
+      if (ped.erro) return msg.textContent = ped.erro;
+      msg.className = "";
       msg.innerHTML = "Pedido Nº " + ped.numero + " confirmado no " + pagamento + " (pagamento simulado)! <a href='entrega.html'>Acompanhar entrega</a>";
       desenhar();
     });
-    desenhar();
+        Promise.all([produtosPronto, carrinhoPronto]).then(desenhar);
   </script>
 </body>
 </html>

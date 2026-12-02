@@ -77,7 +77,3 @@ Algumas decisões de projeto:
 - O pagamento e o andamento da entrega são **simulados**.
 - A parte veterinária (animais e agendamentos) está **modelada no banco**, mas ainda não tem telas no site.
 - O frete é um valor fixo.
-
-## Autoria
-
-Projeto acadêmico desenvolvido em grupo. *(adicione aqui os nomes ou perfis do GitHub de quem quiser citar)*
